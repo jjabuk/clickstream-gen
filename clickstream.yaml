@@ -1,0 +1,30 @@
+# Settings for `make data`. Every value below is the default; change any of them to see how the
+# data changes. A key left out keeps its default; the full list, with comments, is the
+# GeneratorConfig class in src/clickstream_gen/config.py. Flags in the command win over this
+# file: make data FROM=2026-02-01 TO=2026-02-07 SEED=7.
+
+# Days to write, both included (UTC). The range crosses both changes of the world below.
+from: 2026-01-25
+to: 2026-03-07
+
+seed: 42 # the same seed gives the same bytes
+
+# Dates in the simulated world
+epoch: 2026-01-01 # first day of the world; no day before it can be written
+utm_start: 2026-02-01 # schema change: `utm_campaign` appears in the events
+identity_start: 2026-03-01 # a registered user gets a cookie per device
+
+# Traffic
+sessions_per_day: 1500 # human sessions, on average
+n_visitors: 3000
+
+# Dirt in the events
+duplicate_rate: 0.01 # share of events delivered twice, with the same event_id
+late_rate: 0.03 # share of events that arrive late...
+late_max_hours: 48 # ...1 hour to this many hours after they happened
+skewed_session_rate: 0.02 # share of sessions whose device clock is minutes to hours off
+
+# Bots: no cookie, many requests, a few products
+bot_sessions_per_day: 30
+bot_events_per_session: 150
+n_hot_products: 10

@@ -1,0 +1,15 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ruff_cache/
+.pytest_cache/
+
+# marimo
+__marimo__/
+
+# generated data
+data/
+
+# OS
+.DS_Store
