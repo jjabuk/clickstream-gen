@@ -6,6 +6,10 @@ status changes. The data is dirty on purpose, the way real sources are: duplicat
 events that arrive days late, client clocks hours off, bots, a schema change and users who
 switch devices.
 
+Read the notebook without running anything:
+[How dirty is one day of a shop's clickstream?](https://jjabuk.github.io/clickstream-gen/01_one_dirty_day.html),
+run and exported to HTML by `make export`.
+
 ```bash
 make setup   # uv sync: Python 3.12, numpy, PyYAML; DuckDB and marimo for the notebook
 make data    # the days and the world set in clickstream.yaml, into data/ (~15 s, ~150 MB)
@@ -72,6 +76,7 @@ src/clickstream_gen/   config, rng (seeded streams), catalog, visitors, sessions
                        dirt, faults, orders, batch (one day), files (days as JSONL),
                        settings (clickstream.yaml), CLI
 notebooks/             marimo notebooks, plain .py files
+docs/                  the notebooks run and exported to HTML (make export), served by GitHub Pages
 tests/                 pytest
 ```
 
